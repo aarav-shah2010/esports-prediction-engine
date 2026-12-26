@@ -1,0 +1,28 @@
+{
+  "model_features_must_exclude": [
+    "kalshi_price",
+    "polymarket_price",
+    "sportsbook_price",
+    "closing_line",
+    "post_match_statistic",
+    "future_roster_information",
+    "future_patch_information"
+  ],
+  "paper_trade_defaults": {
+    "min_edge": 0.05,
+    "min_depth_shares": 25.0,
+    "max_spread": 0.05,
+    "kelly_fraction": 0.1,
+    "max_position_fraction": 0.01,
+    "max_daily_loss_fraction": 0.02
+  },
+  "release_gates": {
+    "minimum_paper_decisions": 500,
+    "minimum_calendar_days": 90,
+    "minimum_selective_accuracy": 0.85,
+    "maximum_selective_accuracy_target": 0.90,
+    "maximum_ece": 0.03,
+    "minimum_roi_ci_lower_bound": 0.0,
+    "maximum_profit_concentration": 0.35
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Signal Desk · Esports pre-match monitor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand-lockup">
+          <div class="brand-mark">S</div>
+          <div><p class="eyebrow">PAPER MODE</p><h1>Signal Desk</h1></div>
+        </div>
+        <p class="sidebar-copy">Game-only probabilities, executable market context, and an audit trail you can replay.</p>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="today"><span>◈</span> Today’s matches</button>
+          <button class="nav-item" data-view="history"><span>↺</span> Prediction history</button>
+          <button class="nav-item" data-view="replay"><span>▷</span> Replay / backtest</button>
+          <button class="nav-item" data-view="performance"><span>⌁</span> Model performance</button>
+          <button class="nav-item" data-view="quality"><span>✦</span> Data quality</button>
+          <button class="nav-item" data-view="portfolio"><span>▣</span> Paper portfolio</button>
+        </nav>
+        <div class="sidebar-footer"><span class="status-dot"></span><span>Live orders disabled</span></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div><p class="eyebrow">MONDAY · AUG 3, 2026</p><h2 id="page-title">Today’s matches</h2></div>
+          <div class="topbar-actions"><span class="freshness"><span class="status-dot"></span> Sources checked <strong id="source-time">—</strong></span><button class="icon-button" id="refresh" aria-label="Refresh slate">↻</button></div>
+        </header>
+
+        <section class="risk-banner"><div class="risk-icon">!</div><div><strong>Research gate active</strong><p>All outputs are paper-only. The 90% accepted-accuracy requirement is unproven until the untouched 90-day prospective gate passes.</p></div><span class="tag tag-amber">UNPROVEN</span></section>
+
+        <section id="view-today" class="view active-view">
+          <div class="section-heading"><div><p class="eyebrow">PRE-MATCH SLATE</p><h3 id="slate-date">Today, in UTC</h3></div><div class="heading-meta"><span class="metric-chip"><strong id="match-count">0</strong> matches</span><span class="metric-chip"><strong id="eligible-count">0</strong> eligible</span></div></div>
+          <div id="slate-list" class="slate-list"><div class="empty-state"><div class="empty-glyph">◌</div><h4>Waiting for a permitted match feed</h4><p>Refresh the read-only connectors to populate today’s slate. Unconfirmed mappings and lineups will remain visible as rejected rows.</p></div></div>
+        </section>
+
+        <section id="view-history" class="view"><div class="section-heading"><div><p class="eyebrow">IMMUTABLE LOG</p><h3>Prediction history</h3></div></div><div id="history-list" class="table-card"></div></section>
+        <section id="view-replay" class="view"><div class="section-heading"><div><p class="eyebrow">POINT-IN-TIME REPLAY</p><h3>Replay a frozen prediction</h3></div></div><div class="replay-layout"><div id="replay-list" class="table-card"></div><div id="replay-detail" class="detail-card muted">Select a prediction to inspect the exact pre-match feature snapshot.</div></div></section>
+        <section id="view-performance" class="view"><div class="section-heading"><div><p class="eyebrow">EVALUATION</p><h3>Model performance</h3></div></div><div id="performance-grid" class="metric-grid"></div><div class="chart-card"><div class="card-heading"><div><p class="eyebrow">CALIBRATION</p><h4>Confidence vs. realized accuracy</h4></div><span class="tag tag-slate">UNTUNED VIEW</span></div><div class="chart-placeholder"><canvas id="calibration-chart" aria-label="Calibration chart"></canvas><div class="chart-empty">Awaiting resolved paper decisions</div></div></div></section>
+        <section id="view-quality" class="view"><div class="section-heading"><div><p class="eyebrow">OBSERVABILITY</p><h3>Data quality &amp; source health</h3></div></div><div class="quality-grid"><div class="quality-card"><span class="quality-number" id="quality-sources">0</span><span>sources reporting</span></div><div class="quality-card"><span class="quality-number" id="quality-failures">0</span><span>source failures</span></div><div class="quality-card"><span class="quality-number" id="quality-unresolved">0</span><span>unresolved mappings</span></div></div><div id="health-list" class="table-card"></div></section>
+        <section id="view-portfolio" class="view"><div class="section-heading"><div><p class="eyebrow">SIMULATION ONLY</p><h3>Paper portfolio</h3></div></div><div class="portfolio-card"><div class="portfolio-hero"><p class="eyebrow">NET PAPER P&amp;L</p><strong id="portfolio-pnl">$0.00</strong><span class="tag tag-slate">NO LIVE ACCOUNT</span></div><div id="portfolio-metrics" class="metric-grid compact"></div></div></section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="/ui.js" defer></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
